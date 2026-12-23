@@ -27,9 +27,11 @@ namespace FUtility
 			if (!Directory.Exists(path))
 				return;
 
-			foreach (var file in Directory.GetFiles(path, "*.png"))
+			foreach (var file in Directory.GetFiles(path, "*.png", SearchOption.AllDirectories))
 			{
-				var name = Path.GetFileNameWithoutExtension(file);
+				var name = Path.ChangeExtension(Path.GetRelativePath(path, file), null);
+				Log.Debug("loading sprite " + name);
+
 				var sprite = LoadSprite(file, name);
 				assets.SpriteAssets.Add(sprite);
 
